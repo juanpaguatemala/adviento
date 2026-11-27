@@ -100,6 +100,7 @@
           (hecha ? ADV.ic.check + '¡Hecha!' : 'Marcar como hecha') + '</button></section>';
       }
 
+      h += ADV.bannerMedio();
       h += '<section class="tarjeta luz" data-luz>' + luzHTML(ora, sem, false) + '</section>';
 
       h += '<section style="display:flex;flex-direction:column;gap:10px"><h2>Tus retiros</h2>';
@@ -126,6 +127,7 @@
           '<div class="fila"><button type="button" class="btn chico" data-leer="' + esc(s.url) + '" data-titulo="' + esc('Día ' + s.dia + ': ' + s.titulo) + '">Leer el capítulo de hoy</button><a class="btn chico claro" href="#/sanlucas">Ver el reto</a></div></section>';
       }
 
+      h += ADV.bannerMedio();
       h += '<section style="display:flex;flex-direction:column;gap:12px"><h2>Más para tu Adviento</h2><div class="rejilla-2">' +
         '<a class="mosaico m-morado" href="#/domingos"><b>Domingos de Adviento</b><small>Artículo y bendición</small></a>' +
         '<a class="mosaico m-noche" href="#/posadas"><b>Posadas</b><small>Del 16 al 24 de diciembre</small></a>' +
@@ -203,6 +205,7 @@
         '<div class="lectura">' + ADV.parrafos(r.texto) + '</div>' +
         '<section class="tarjeta dorada"><span class="etiqueta">Para reflexionar</span><p style="font-size:1.1rem;font-weight:600">' + esc(r.reflexionar) + '</p></section>' +
         '<section class="tarjeta oscura"><span class="etiqueta">Oración</span><div class="lectura" style="font-style:italic">' + ADV.parrafos(r.oracion) + '</div></section>' +
+        ADV.bannerMedio() +
         '<section class="tarjeta"><span class="etiqueta" style="color:var(--verde)">Propósito</span><p style="font-weight:600">' + esc(r.proposito) + '</p></section>' +
         '<button type="button" class="btn bloque ' + (vividos[n] ? 'verde' : 'oro') + '" data-vivido style="min-height:54px">' + (vividos[n] ? ADV.ic.check + 'Lo viví hoy' : 'Lo viví hoy') + '</button>' +
         '<div class="fila entre">' + (n > 1 ? '<a class="btn chico claro" href="#/encuentro/' + (n - 1) + '">' + ADV.ic.atras + 'Día ' + (n - 1) + '</a>' : '<span></span>') +
@@ -293,6 +296,7 @@
           return '<div class="enlace bloqueado"><span class="t">' + esc(d.titulo) + '<small>Se abre el ' + esc(ADV.fechaLarga(d.desde)) + '</small></span>' + ADV.ic.candado + '</div>';
         }).join('') + '</section>';
       }
+      h += ADV.bannerMedio();
       h += '<section class="tarjeta oscura"><span class="etiqueta">Bendición de la corona de Adviento</span><p class="lectura" style="font-style:italic;white-space:pre-line">' + esc(ora.bendicion.join('\n')) + '</p></section>';
       h += '<button type="button" class="enlace" data-leer="' + esc(ora.rosario.url) + '" data-titulo="Rosario de Adviento"><span class="t">Rosario de Adviento<small>Para rezar en familia cualquier día</small></span>' + ADV.ic.chevron + '</button>';
       return h;
@@ -320,6 +324,7 @@
         '<section class="tarjeta"><span class="etiqueta">Texto bíblico</span><div class="lectura">' + ADV.parrafos(d.lectura) + '</div></section>' +
         '<section><h2>Reflexión</h2><div class="lectura" style="margin-top:8px">' + ADV.parrafos(d.reflexion) + '</div></section>' +
         '<section class="tarjeta dorada"><span class="etiqueta">Pregunta para reflexionar</span><p style="font-size:1.1rem;font-weight:600">' + esc(d.pregunta) + '</p></section>' +
+        ADV.bannerMedio() +
         '<section class="tarjeta oscura"><span class="etiqueta">Oración del día</span><p class="lectura" style="font-style:italic">' + esc(d.oracion) + '</p><p style="color:#FFE7B0;font-weight:600">Petición: ' + esc(d.peticion) + '</p></section>' +
         '<section style="display:flex;flex-direction:column;gap:10px"><h2>Petición de posada</h2>' +
         '<div class="voz afuera"><b>AFUERA · Peregrinos</b><p>' + esc(P.peticion.afuera.join('\n')) + '</p></div>' +
@@ -359,9 +364,9 @@
         '<div class="lectura" style="margin-top:8px">' + ADV.parrafos(cierre) + '</div>' +
         (resto.length ? '<details style="margin-top:10px"><summary style="font-family:var(--fuente-titulo);font-weight:700;cursor:pointer;color:var(--acento)">Sobre el reto</summary><div class="lectura" style="margin-top:8px">' + ADV.parrafos(resto) + '</div></details>' : '') +
         '<div class="fila" style="margin-top:12px;flex-wrap:nowrap"><span class="progreso morado"><span style="width:' + Math.round(total / 24 * 100) + '%"></span></span><b style="font-family:var(--fuente-titulo)">' + total + '/24 leídos</b></div></section>';
-      h += '<ol class="lista-enlaces" style="list-style:none;padding:0;margin:0">' + S.dias.map(function (d) {
+      h += '<ol class="lista-enlaces" style="list-style:none;padding:0;margin:0">' + S.dias.map(function (d, idx) {
         var esHoy = d.fecha === hoy, l = !!leidos[d.dia];
-        return '<li class="enlace' + (esHoy ? ' hoy' : '') + '" style="padding:4px 6px;gap:4px">' +
+        return (idx === 12 ? '<li style="list-style:none">' + ADV.bannerMedio() + '</li>' : '') + '<li class="enlace' + (esHoy ? ' hoy' : '') + '" style="padding:4px 6px;gap:4px">' +
           '<button type="button" class="check" data-leido="' + d.dia + '" aria-pressed="' + l + '" aria-label="' + (l ? 'Desmarcar' : 'Marcar como leído') + ' el día ' + d.dia + '" style="width:auto;border:none;background:transparent;padding:8px"><span class="caja">' + (l ? ADV.ic.check : '') + '</span></button>' +
           '<button type="button" data-leer="' + esc(d.url) + '" data-titulo="' + esc('Día ' + d.dia + ': ' + d.titulo) + '" style="flex:1;display:flex;align-items:center;gap:8px;text-align:left;background:none;border:none;padding:6px 4px;min-height:44px">' +
           '<span class="t"><small>Día ' + d.dia + ' · ' + ADV.fechaCorta(d.fecha) + (esHoy ? ' · HOY' : '') + '</small>' + esc(d.titulo) + '</span>' + ADV.ic.chevron + '</button></li>';
@@ -427,7 +432,7 @@
           '<div class="rejilla-2"><button type="button" class="btn claro" data-q="ant">' + ADV.ic.atras + 'Anterior</button><button type="button" class="btn" data-q="sig">Siguiente' + ADV.ic.adelante + '</button></div>';
       } else if (tab === 1) {
         h += '<p class="sutil">Se abren en BienCatólicos.com. Con el botón "atrás" regresas a la app.</p><div class="lista-enlaces">' + art.articulos.map(function (a, i) {
-          return '<button type="button" class="enlace" data-leer="' + esc(a.url) + '" data-titulo="' + esc(a.titulo) + '"><span class="n">' + (i + 1) + '</span><span class="t">' + esc(a.titulo) + '</span>' + ADV.ic.chevron + '</button>';
+          return (i === 7 ? ADV.bannerMedio() : '') + '<button type="button" class="enlace" data-leer="' + esc(a.url) + '" data-titulo="' + esc(a.titulo) + '"><span class="n">' + (i + 1) + '</span><span class="t">' + esc(a.titulo) + '</span>' + ADV.ic.chevron + '</button>';
         }).join('') + '</div>';
       } else {
         h += '<p class="sutil">El video se carga solo cuando tocas reproducir.</p>' + art.videos.map(function (v) {
