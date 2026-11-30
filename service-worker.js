@@ -1,5 +1,5 @@
 /* Adviento · BienCatólicos — funciona sin internet para reflexiones, retiros y posadas. */
-var VERSION = 'adv26-v4';
+var VERSION = 'adv26-v6';
 var BASE = [
   '/', '/index.html', '/manifest.json', '/css/app.css',
   '/js/base.js', '/js/patrocinio.js', '/js/corona.js', '/js/lector.js', '/js/retiros.js', '/js/vistas.js', '/js/app.js',
