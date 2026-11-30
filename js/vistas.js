@@ -68,6 +68,14 @@
         (sem === 5 ? '<span class="chip rosa">Nochebuena</span>' : '') + (sem === 6 ? '<span class="chip rosa">Tiempo de Navidad</span>' : '') +
         '</div></div>' + PAISAJE + '</section>';
 
+      if (!ADV.yaInstalada() && !ADV.store.get('guardar-cerrado', false)) {
+        h += '<section class="tarjeta guardar-aviso"><div class="fila" style="flex-wrap:nowrap;align-items:flex-start;gap:12px">' +
+          '<span class="guardar-ico" aria-hidden="true">' + ADV.ic.estrella + '</span>' +
+          '<div style="flex:1"><h3>¿Cómo vuelves mañana?</h3><p class="sutil" style="margin-top:4px">Guarda la app en tu celular o en favoritos y ábrela con un toque cada día del Adviento.</p></div>' +
+          '<button type="button" class="icono-btn" data-accion="cerrar-guardar" aria-label="Cerrar aviso" style="width:36px;height:36px;flex-shrink:0">×</button></div>' +
+          '<a class="btn oro" href="#/guardar" style="align-self:flex-start">Ver cómo guardarla</a></section>';
+      }
+
       h += '<section class="corona"><span class="etiqueta">' + esc(etiquetaCorona(hoy)) + '</span>' +
         ADV.coronaSVG(encendidas, ora.velas.map(function (v) { return v.nombre; })) +
         '<p class="lema">' + esc(LEMAS[sem]) + '</p>' +
@@ -146,6 +154,7 @@
             var t = e.target.closest('[data-accion]'); if (!t) return;
             var a = t.getAttribute('data-accion');
             if (a === 'bendecir') ADV.mostrarBendicion(ora);
+            else if (a === 'cerrar-guardar') { ADV.store.set('guardar-cerrado', true); var g = raiz.querySelector('.guardar-aviso'); if (g) g.remove(); }
             else if (a === 'accion') {
               var k = t.getAttribute('data-n'), m = acciones(); m[k] = !m[k]; ADV.store.set('acciones', m);
               if (m[k]) ADV.confeti(); ADV.recargar();
@@ -460,6 +469,70 @@
     });
   };
 
+  /* ============================ GUARDA LA APP ============================ */
+  V.guardar = function () {
+    var disp = ADV.dispositivo(), instalada = ADV.yaInstalada();
+    var url = location.origin + '/';
+    function paso(n, html) { return '<li class="paso"><span class="paso-n">' + n + '</span><div>' + html + '</div></li>'; }
+    function kbd(t) { return '<kbd>' + t + '</kbd>'; }
+    var icoCompartir = '<svg class="ico-en-texto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="ícono de compartir"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+    var icoPuntos = '<svg class="ico-en-texto" viewBox="0 0 24 24" fill="currentColor" aria-label="ícono de tres puntos"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+
+    var secciones = {
+      android: { titulo: 'En un celular Android', sub: 'Con Google Chrome', cuerpo:
+        (ADV.instalable ? '<button type="button" class="btn oro" data-instalar style="margin-bottom:14px">Agregar a mi pantalla de inicio</button><p class="sutil" style="margin-bottom:10px">O hazlo a mano:</p>' : '') +
+        '<ol class="pasos">' +
+        paso(1, 'Toca el menú ' + icoPuntos + ' (los tres puntitos) arriba a la derecha.') +
+        paso(2, 'Elige <b>"Agregar a la pantalla principal"</b> o <b>"Instalar app"</b>.') +
+        paso(3, 'Toca <b>"Agregar"</b> o <b>"Instalar"</b>.') +
+        paso(4, 'Listo: aparece el ícono de la vela <b>Adviento</b> junto a tus otras apps. Mañana solo lo tocas.') +
+        '</ol>' },
+      iphone: { titulo: 'En un iPhone o iPad', sub: 'Con Safari', cuerpo:
+        '<ol class="pasos">' +
+        paso(1, 'Abre esta página en <b>Safari</b> (si llegaste por WhatsApp o Facebook, toca los tres puntitos y elige <b>"Abrir en Safari"</b>).') +
+        paso(2, 'Toca el botón <b>Compartir</b> ' + icoCompartir + ' (el cuadrito con la flecha hacia arriba), abajo en el centro o arriba a la derecha.') +
+        paso(3, 'Baja un poco y elige <b>"Agregar a inicio"</b>.') +
+        paso(4, 'Toca <b>"Agregar"</b> arriba a la derecha. Listo: el ícono de la vela <b>Adviento</b> queda en tu pantalla.') +
+        '</ol>' },
+      pc: { titulo: 'En la computadora', sub: 'Chrome, Edge, Firefox o Safari', cuerpo:
+        (ADV.instalable ? '<button type="button" class="btn oro" data-instalar style="margin-bottom:14px">Instalar Adviento en mi computadora</button><p class="sutil" style="margin-bottom:10px">O guárdala en favoritos:</p>' : '') +
+        '<ol class="pasos">' +
+        paso(1, 'Presiona ' + kbd('Ctrl') + ' + ' + kbd('D') + ' en Windows, o ' + kbd('⌘ Cmd') + ' + ' + kbd('D') + ' en Mac.') +
+        paso(2, 'Escribe un nombre fácil, por ejemplo <b>Adviento</b>, y en carpeta elige <b>"Barra de favoritos"</b>.') +
+        paso(3, 'Toca <b>"Listo"</b> o <b>"Guardar"</b>. Mañana la encuentras en la barra de arriba con un clic.') +
+        '</ol>' +
+        '<p class="sutil" style="margin-top:10px">¿No ves la barra de favoritos? Presiona ' + kbd('Ctrl') + ' + ' + kbd('Shift') + ' + ' + kbd('B') + ' (en Mac ' + kbd('⌘ Cmd') + ' + ' + kbd('Shift') + ' + ' + kbd('B') + ').</p>' }
+    };
+    var orden = [disp].concat(['android', 'iphone', 'pc'].filter(function (k) { return k !== disp; }));
+
+    var h = '<section><span class="etiqueta">Para no perderte ningún día</span><h1>Guarda la app</h1>' +
+      '<p class="lectura" style="margin-top:8px">El Adviento dura 26 días y cada día trae algo nuevo. Guarda la app una sola vez y mañana la abres con un toque, sin tener que buscarla.</p></section>';
+    if (instalada) h += '<div class="tarjeta" style="border-color:var(--verde)"><b style="font-family:var(--fuente-ui)">¡Ya la tienes guardada!</b><p>Estás usando Adviento como app. Ábrela desde su ícono cada día.</p></div>';
+
+    orden.forEach(function (k, i) {
+      var s = secciones[k];
+      h += '<details class="tarjeta guia"' + (i === 0 ? ' open' : '') + '><summary><span><b>' + s.titulo + '</b><small>' + s.sub + (i === 0 ? ' · este es tu dispositivo' : '') + '</small></span>' + ADV.ic.chevron + '</summary>' +
+        '<div class="guia-cuerpo">' + s.cuerpo + '</div></details>';
+    });
+
+    h += '<section class="tarjeta dorada"><span class="etiqueta">Otra forma fácil</span>' +
+      '<p>Mándate el enlace por WhatsApp y fíjalo en tu chat, o compártelo con tu familia para vivir el Adviento juntos.</p>' +
+      '<p style="font-family:var(--fuente-ui);font-weight:700;word-break:break-all">' + esc(url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</p>' +
+      '<div class="fila"><a class="btn verde" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Mi app de Adviento 🕯️ ' + url) + '">Enviar por WhatsApp</a>' +
+      '<button type="button" class="btn claro" data-copiar-url>' + ADV.ic.copiar + 'Copiar enlace</button></div></section>' +
+      '<section class="tarjeta"><span class="etiqueta">También en la app de BienCatólicos</span><p>Si tienes la app de BienCatólicos en tu celular Android, busca la opción <b>Adviento</b>.</p></section>' +
+      '<a class="btn" href="#/hoy" style="align-self:flex-start">' + ADV.ic.atras + 'Volver a Hoy</a>';
+
+    return {
+      html: h, bind: function (raiz) {
+        raiz.addEventListener('click', function (e) {
+          if (e.target.closest('[data-instalar]')) { ADV.instalar(); return; }
+          if (e.target.closest('[data-copiar-url]')) ADV.copiar(url);
+        });
+      }
+    };
+  };
+
   /* ============================ MÁS / AJUSTES ============================ */
   V.mas = function () {
     var tema = ADV.temaActual();
@@ -469,7 +542,8 @@
       '<a class="mosaico m-oro" href="#/sanlucas"><b>San Lucas Challenge</b><small>Del 1 al 24</small></a>' +
       '<a class="mosaico m-rosa" href="#/aprende"><b>Aprende</b><small>Quiz, artículos y videos</small></a>' +
       '<a class="mosaico m-noche" href="#/oraciones"><b>Oraciones y tradiciones</b><small>Velas, pesebre, Nochebuena</small></a>' +
-      '<a class="mosaico m-verde" href="#/calendario"><b>Buenas acciones</b><small>Calendario de 26 días</small></a></div>' +
+      '<a class="mosaico m-verde" href="#/calendario"><b>Buenas acciones</b><small>Calendario de 26 días</small></a>' +
+      '<a class="mosaico m-oro" href="#/guardar" style="grid-column:1 / -1"><b>Guarda la app</b><small>En tu celular o en favoritos, para volver cada día</small></a></div>' +
       '<section class="tarjeta"><span class="etiqueta">Ajustes</span>' +
       '<div class="fila"><span style="font-weight:600;flex:1">Apariencia</span><div class="fila" role="group" aria-label="Apariencia">' +
       ['dark', 'light'].map(function (t) {

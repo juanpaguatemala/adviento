@@ -18,10 +18,11 @@
     sanlucas: function () { return V.sanlucas(); },
     oraciones: function () { return V.oraciones(); },
     aprende: function (p) { return V.aprende(p); },
-    mas: function () { return Promise.resolve(V.mas()); }
+    mas: function () { return Promise.resolve(V.mas()); },
+    guardar: function () { return Promise.resolve(V.guardar()); }
   };
   var NAV = { hoy: 'hoy', encuentro: 'hoy', calendario: 'calendario', retiros: 'retiros', retiro: 'retiros', posadas: 'posadas' };
-  var TITULOS = { hoy: 'Hoy', encuentro: 'Mi encuentro diario', calendario: 'Buenas acciones', retiros: 'Retiros', retiro: 'Retiro',
+  var TITULOS = { guardar: 'Guarda la app', hoy: 'Hoy', encuentro: 'Mi encuentro diario', calendario: 'Buenas acciones', retiros: 'Retiros', retiro: 'Retiro',
     domingos: 'Domingos de Adviento', posadas: 'Posadas', sanlucas: 'San Lucas Challenge', oraciones: 'Oraciones y tradiciones', aprende: 'Aprende', mas: 'Más' };
 
   function leerRuta() {
@@ -43,6 +44,8 @@
     document.title = (TITULOS[r.nombre] || 'Adviento') + ' · Adviento · BienCatólicos';
     var cambio = rutaActual !== r.clave;
     rutaActual = r.clave;
+    // La radio se ve en Hoy; en las demás pantallas se oculta pero sigue sonando.
+    var radio = document.getElementById('radio'); if (radio) radio.hidden = r.nombre !== 'hoy';
     Promise.resolve(RUTAS[r.nombre](r.params)).then(function (res) {
       if (res == null) { location.replace('#/hoy'); return; }
       var html = typeof res === 'string' ? res : res.html;
@@ -100,7 +103,7 @@
       setTimeout(function () {
         var b = document.createElement('div');
         b.className = 'toast'; b.style.display = 'flex'; b.style.gap = '10px'; b.style.alignItems = 'center';
-        b.innerHTML = '<span>Agrega Adviento a tu pantalla de inicio</span><button type="button" class="btn chico oro" style="box-shadow:none">Agregar</button>';
+        b.innerHTML = '<span>Guarda Adviento para volver mañana</span><button type="button" class="btn chico oro" style="box-shadow:none">Agregar</button>';
         b.querySelector('button').addEventListener('click', function () { ADV.instalar(); b.remove(); });
         document.body.appendChild(b); setTimeout(function () { b.remove(); }, 9000);
       }, 4000);
@@ -110,6 +113,19 @@
     if (!eventoInstalar) { ADV.toast('Usa el menú del navegador: "Agregar a pantalla de inicio"'); return; }
     eventoInstalar.prompt(); eventoInstalar = null; ADV.instalable = false;
   };
+  /** ¿Ya está abierta como app instalada? */
+  ADV.yaInstalada = function () {
+    try { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) { return false; }
+  };
+  /** Tipo de dispositivo para mostrar las instrucciones correctas. */
+  ADV.dispositivo = function () {
+    var ua = navigator.userAgent || '';
+    var ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod/.test(ua) || ipad) return 'iphone';
+    if (/Android/.test(ua)) return 'android';
+    return 'pc';
+  };
+  window.addEventListener('appinstalled', function () { ADV.instalable = false; ADV.toast('¡Listo! Ya tienes Adviento en tu pantalla de inicio'); });
 
   /* ---------------- Arranque ---------------- */
   window.addEventListener('hashchange', function () { pintar(false); });
