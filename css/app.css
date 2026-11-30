@@ -558,3 +558,43 @@ h2, h3 { font-weight: 700; }
   .patro-lateral { max-width: none; }
 }
 #vista:focus { outline: none; }
+
+/* =========================================================
+   Radio BienCatólicos · Adviento
+   ========================================================= */
+.columna { flex: 1; width: 100%; display: flex; flex-direction: column; min-width: 0; }
+.radio { width: 100%; max-width: 720px; margin: 14px auto 0; padding: 0 16px; }
+.radio[hidden] { display: none; }
+.radio-cab { display: flex; align-items: center; gap: 8px; font-family: var(--fuente-ui); font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dorado); margin-bottom: 6px; }
+:root[data-theme="light"] .radio-cab { color: var(--morado); }
+.radio-punto { width: 8px; height: 8px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 0 rgba(229, 72, 77, .6); animation: alAire 1.8s ease-out infinite; }
+@keyframes alAire { 0% { box-shadow: 0 0 0 0 rgba(229, 72, 77, .6); } 100% { box-shadow: 0 0 0 9px rgba(229, 72, 77, 0); } }
+.radio iframe { display: block; width: 100%; height: 130px; }
+.radio-nota { font-size: .8rem; color: var(--tinta-2); margin-top: 4px; }
+@media (min-width: 1100px) {
+  .columna { max-width: 720px; }
+  .radio { padding: 0; margin-top: 16px; }
+  .contenedor .columna .vista { padding-left: 0; padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .radio-punto { animation: none; } }
+
+/* =========================================================
+   Guarda la app
+   ========================================================= */
+.guardar-aviso { border-color: rgba(232, 194, 106, .55) !important; background: linear-gradient(135deg, var(--papel), var(--dorado-suave)); }
+.guardar-ico { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: var(--dorado); color: #0B1026; display: inline-flex; align-items: center; justify-content: center; }
+.guardar-ico svg { width: 22px; height: 22px; }
+.guia summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; min-height: 44px; }
+.guia summary::-webkit-details-marker { display: none; }
+.guia summary b { display: block; font-family: var(--fuente-titulo); font-size: 1.2rem; }
+.guia summary small { display: block; font-family: var(--fuente-ui); font-size: .8rem; color: var(--tinta-2); margin-top: 2px; }
+.guia summary svg { width: 20px; height: 20px; transition: transform .2s; flex-shrink: 0; }
+.guia[open] summary svg { transform: rotate(90deg); }
+.guia-cuerpo { padding-top: 6px; }
+.pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.paso { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; }
+.paso-n { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font-family: var(--fuente-ui); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.ico-en-texto { width: 18px; height: 18px; vertical-align: -3px; display: inline-block; }
+kbd { font-family: var(--fuente-ui); font-size: .85em; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--gris-linea); background: var(--gris); box-shadow: 0 2px 0 var(--gris-linea); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .guia summary svg { transition: none; } }
+.btn.verde { color: #FFFFFF; }
