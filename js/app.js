@@ -46,6 +46,7 @@
     rutaActual = r.clave;
     // La radio se ve en Hoy; en las demás pantallas se oculta pero sigue sonando.
     var radio = document.getElementById('radio'); if (radio) radio.hidden = r.nombre !== 'hoy';
+    if (ADV.radioActualizarMini) ADV.radioActualizarMini(r.nombre === 'hoy');
     Promise.resolve(RUTAS[r.nombre](r.params)).then(function (res) {
       if (res == null) { location.replace('#/hoy'); return; }
       var html = typeof res === 'string' ? res : res.html;
