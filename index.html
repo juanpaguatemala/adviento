@@ -45,10 +45,52 @@
     <div id="patro-superior" class="patro-superior-caja"></div>
     <div class="contenedor">
       <div class="columna">
-        <section id="radio" class="radio" aria-label="Radio BienCatólicos · Adviento">
-          <div class="radio-cab"><span class="radio-punto" aria-hidden="true"></span>Radio BienCatólicos · Adviento</div>
-          <iframe src="https://rockola.serviciosrr.xyz/embed/naviudad-adviento" title="Radio BienCatólicos · Adviento" width="100%" height="130" frameborder="0" allow="autoplay" style="border-radius:12px;overflow:hidden;border:0;"></iframe>
-          <p class="radio-nota">Sigue sonando mientras recorres la app.</p>
+        <section id="radio" class="radio" aria-label="Radio BienCatólicos">
+          <div class="rd-tarjeta">
+            <div class="rd-portada" aria-hidden="true">
+              <svg viewBox="0 0 150 150">
+                <defs>
+                  <linearGradient id="rdFondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A2350"/><stop offset="1" stop-color="#060918"/></linearGradient>
+                  <radialGradient id="rdLuz"><stop offset="0" stop-color="#FFF4D0" stop-opacity=".9"/><stop offset="1" stop-color="#E8C26A" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="150" height="150" fill="url(#rdFondo)"/>
+                <circle cx="22" cy="24" r="1.2" fill="#fff" opacity=".7"/><circle cx="128" cy="18" r="1" fill="#fff" opacity=".6"/><circle cx="118" cy="124" r="1.3" fill="#FFF0C8" opacity=".7"/><circle cx="30" cy="120" r="1" fill="#fff" opacity=".5"/>
+                <circle class="rd-onda" cx="75" cy="75" r="22" fill="none" stroke="#E8C26A" stroke-width="2"/>
+                <circle class="rd-onda b" cx="75" cy="75" r="22" fill="none" stroke="#E8C26A" stroke-width="2"/>
+                <circle cx="75" cy="75" r="30" fill="none" stroke="rgba(232,194,106,.25)"/>
+                <circle cx="75" cy="75" r="44" fill="none" stroke="rgba(232,194,106,.16)"/>
+                <circle cx="75" cy="75" r="34" fill="url(#rdLuz)" opacity=".35"/>
+                <g class="rd-disco">
+                  <circle cx="75" cy="75" r="22" fill="#E8C26A"/>
+                  <circle cx="75" cy="75" r="15" fill="none" stroke="#B98A2E" stroke-width="1"/>
+                  <circle cx="75" cy="75" r="5" fill="#0B1026"/>
+                  <circle cx="75" cy="62" r="2.4" fill="#0B1026" opacity=".5"/>
+                </g>
+              </svg>
+              <img id="rd-cover" alt="" hidden>
+            </div>
+            <div class="rd-info">
+              <span class="rd-aire"><i></i><span id="rd-aire-t">LISTO</span></span>
+              <h3>Radio BienCatólicos</h3>
+              <p class="rd-sub">Música de Adviento y mensajes católicos</p>
+              <div class="rd-ahora">
+                <small><span class="rd-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Transmisión continua</span></small>
+                <p class="rd-titulo" id="rd-titulo">Toca play para escuchar</p>
+                <p class="rd-artista" id="rd-artista">&nbsp;</p>
+              </div>
+              <div class="rd-controles">
+                <button class="rd-play" id="rd-play" type="button" aria-label="Reproducir la radio">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>
+                </button>
+                <div class="rd-estado" aria-live="polite"><b id="rd-est-t">Escuchar en vivo</b>Las 24 horas · sigue sonando mientras recorres la app</div>
+                <label class="rd-vol">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+                  <input type="range" id="rd-vol" min="0" max="1" step="0.01" value="0.9" aria-label="Volumen">
+                </label>
+              </div>
+            </div>
+          </div>
         </section>
         <main id="vista" class="vista" tabindex="-1" aria-live="polite">
           <div class="cargando">Preparando tu Adviento…</div>
@@ -77,6 +119,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Visitar BienCatólicos.com</a>
     </footer>
 
+    <div id="radio-mini" class="radio-mini" hidden>
+      <span class="rd-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <a href="#/hoy" class="radio-mini-t"><b>Radio BienCatólicos</b><span id="rd-mini-sub">Al aire</span></a>
+      <button type="button" id="rd-mini-stop" class="radio-mini-btn" aria-label="Detener la radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
+    </div>
+
     <nav class="nav-inferior" aria-label="Navegación principal">
       <a href="#/hoy" data-ruta="hoy">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 3 4.5 3 6.5a3 3 0 0 1-6 0C9 7.5 10 6 12 3z"/><rect x="9" y="13" width="6" height="8" rx="1"/></svg>Hoy</a>
@@ -93,6 +141,7 @@
 
   <script src="/js/base.js"></script>
   <script src="/js/patrocinio.js"></script>
+  <script src="/js/radio.js"></script>
   <script src="/js/corona.js"></script>
   <script src="/js/lector.js"></script>
   <script src="/js/retiros.js"></script>

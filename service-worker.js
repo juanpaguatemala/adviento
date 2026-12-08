@@ -1,8 +1,8 @@
 /* Adviento · BienCatólicos — funciona sin internet para reflexiones, retiros y posadas. */
-var VERSION = 'adv26-v6';
+var VERSION = 'adv26-v7';
 var BASE = [
   '/', '/index.html', '/manifest.json', '/css/app.css',
-  '/js/base.js', '/js/patrocinio.js', '/js/corona.js', '/js/lector.js', '/js/retiros.js', '/js/vistas.js', '/js/app.js',
+  '/js/base.js', '/js/patrocinio.js', '/js/radio.js', '/js/corona.js', '/js/lector.js', '/js/retiros.js', '/js/vistas.js', '/js/app.js',
   '/data/reflexiones.json', '/data/buenas-acciones.json', '/data/retiro-personal.json', '/data/retiro-familiar.json',
   '/data/retiro-pareja.json', '/data/posadas.json', '/data/san-lucas.json', '/data/quiz.json', '/data/articulos.json', '/data/oraciones.json',
   '/img/icono-192.png', '/img/icono-512.png'
