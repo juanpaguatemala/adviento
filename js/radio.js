@@ -5,9 +5,9 @@
   var ADV = window.ADV;
 
   /* ====== EDITA AQUÍ ====== */
-  var STREAM_URL = 'https://radio.explosiondisco.com/stream/radio-biencatolicos';
+  var STREAM_URL = 'https://dominocoderadio.xyz/stream/radio-biencatolicos';
   var NOWPLAYING_URL = '';   // Opcional: dirección JSON de "sonando ahora"
-  var COVER_BASE = 'https://radio.explosiondisco.com/cover/';
+  var COVER_BASE = 'https://dominocoderadio.xyz/cover/';
   var CADA_SEGUNDOS = 15;
   /* ========================= */
 
