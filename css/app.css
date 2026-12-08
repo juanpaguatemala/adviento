@@ -560,23 +560,91 @@ h2, h3 { font-weight: 700; }
 #vista:focus { outline: none; }
 
 /* =========================================================
-   Radio BienCatólicos · Adviento
+   Radio BienCatólicos — reproductor propio (Belén nocturno)
    ========================================================= */
 .columna { flex: 1; width: 100%; display: flex; flex-direction: column; min-width: 0; }
 .radio { width: 100%; max-width: 720px; margin: 14px auto 0; padding: 0 16px; }
 .radio[hidden] { display: none; }
-.radio-cab { display: flex; align-items: center; gap: 8px; font-family: var(--fuente-ui); font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dorado); margin-bottom: 6px; }
-:root[data-theme="light"] .radio-cab { color: var(--morado); }
-.radio-punto { width: 8px; height: 8px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 0 rgba(229, 72, 77, .6); animation: alAire 1.8s ease-out infinite; }
-@keyframes alAire { 0% { box-shadow: 0 0 0 0 rgba(229, 72, 77, .6); } 100% { box-shadow: 0 0 0 9px rgba(229, 72, 77, 0); } }
-.radio iframe { display: block; width: 100%; height: 130px; }
-.radio-nota { font-size: .8rem; color: var(--tinta-2); margin-top: 4px; }
+.rd-tarjeta {
+  display: flex; align-items: center; gap: 22px; padding: 22px; border-radius: 22px; color: #F5EEDC;
+  background: linear-gradient(160deg, #121B42 0%, #0B1026 55%, #070B1C 100%);
+  border: 1px solid rgba(232, 194, 106, .35); box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+}
+.rd-portada { position: relative; flex-shrink: 0; width: 140px; height: 140px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(232, 194, 106, .3); }
+.rd-portada svg { width: 100%; height: 100%; display: block; }
+.rd-portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rd-disco { transform-origin: 75px 75px; }
+.rd-onda { transform-origin: 75px 75px; opacity: 0; }
+.rd-sonando .rd-disco { animation: rdGiro 4s linear infinite; }
+.rd-sonando .rd-onda { animation: rdOnda 2.4s ease-out infinite; }
+.rd-sonando .rd-onda.b { animation-delay: 1.2s; }
+@keyframes rdGiro { to { transform: rotate(360deg); } }
+@keyframes rdOnda { 0% { transform: scale(.5); opacity: .6; } 100% { transform: scale(2.2); opacity: 0; } }
+.rd-info { flex: 1; min-width: 0; }
+.rd-aire { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(232, 194, 106, .12); border: 1px solid rgba(232, 194, 106, .35); color: #F3D58A; font-family: var(--fuente-ui); font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
+.rd-aire i { width: 8px; height: 8px; border-radius: 50%; background: #7D7F99; }
+.rd-sonando .rd-aire i { background: #FF5A5F; animation: rdParpadeo 1.2s ease-in-out infinite; }
+@keyframes rdParpadeo { 50% { opacity: .3; } }
+.rd-info h3 { margin: 10px 0 0; font-family: var(--fuente-titulo); font-size: 1.45rem; line-height: 1.15; color: #FFFFFF; }
+.rd-sub { margin: 4px 0 0; font-size: .85rem; color: #BDB7D6; }
+.rd-ahora { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(232, 194, 106, .18); }
+.rd-ahora small { display: flex; align-items: center; gap: 8px; font-family: var(--fuente-ui); font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #E8C26A; }
+.rd-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.rd-eq i { width: 3px; height: 4px; background: #E8C26A; border-radius: 1px; }
+.rd-sonando .rd-eq i, .radio-mini .rd-eq i { animation: rdBarra .9s ease-in-out infinite; }
+.rd-eq i:nth-child(2) { animation-delay: .15s !important; }
+.rd-eq i:nth-child(3) { animation-delay: .3s !important; }
+.rd-eq i:nth-child(4) { animation-delay: .45s !important; }
+@keyframes rdBarra { 50% { height: 12px; } }
+.rd-titulo { margin: 6px 0 0; font-family: var(--fuente-ui); font-size: 1rem; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-artista { margin: 2px 0 0; font-size: .82rem; color: #BDB7D6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-controles { margin-top: 14px; display: flex; align-items: center; gap: 14px; }
+.rd-play { flex-shrink: 0; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #E8C26A; color: #0B1026; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(232, 194, 106, .15), 0 8px 22px rgba(232, 194, 106, .3); }
+.rd-play:hover { filter: brightness(1.06); }
+.rd-play svg { width: 26px; height: 26px; fill: currentColor; }
+.rd-play .i-stop { display: none; }
+.radio-activa .rd-play .i-play { display: none; }
+.radio-activa .rd-play .i-stop { display: block; }
+.rd-estado { font-size: .8rem; line-height: 1.35; color: #CFC8E6; min-width: 0; }
+.rd-estado b { display: block; font-family: var(--fuente-ui); font-size: .9rem; color: #FFFFFF; }
+.rd-vol { margin-left: auto; display: flex; align-items: center; gap: 8px; color: #BDB7D6; }
+.rd-vol svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+.rd-vol input { -webkit-appearance: none; appearance: none; width: 110px; height: 5px; border-radius: 3px; background: rgba(232, 194, 106, .3); cursor: pointer; }
+.rd-vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #E8C26A; border: 0; }
+.rd-vol input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #E8C26A; border: 0; }
+@media (max-width: 640px) {
+  .rd-tarjeta { flex-direction: column; text-align: center; padding: 22px 18px; gap: 16px; }
+  .rd-portada { width: 120px; height: 120px; }
+  .rd-ahora small { justify-content: center; }
+  .rd-controles { flex-wrap: wrap; justify-content: center; }
+  .rd-estado { text-align: left; }
+  .rd-vol { margin-left: 0; width: 100%; justify-content: center; }
+  .rd-vol input { width: 160px; }
+}
 @media (min-width: 1100px) {
   .columna { max-width: 720px; }
   .radio { padding: 0; margin-top: 16px; }
   .contenedor .columna .vista { padding-left: 0; padding-right: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .radio-punto { animation: none; } }
+
+/* Mini reproductor en las demás pantallas */
+.radio-mini {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 40;
+  width: calc(100% - 24px); max-width: 520px; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px;
+  border-radius: 999px; background: rgba(7, 11, 28, .96); color: #F5EEDC; border: 1px solid rgba(232, 194, 106, .45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.radio-mini[hidden] { display: none; }
+.radio-mini-t { flex: 1; min-width: 0; text-decoration: none; color: inherit; display: flex; flex-direction: column; line-height: 1.2; }
+.radio-mini-t b { font-family: var(--fuente-ui); font-size: .85rem; color: #FFFFFF; }
+.radio-mini-t span { font-size: .75rem; color: #BDB7D6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.radio-mini-btn { width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 50%; background: #E8C26A; color: #0B1026; display: flex; align-items: center; justify-content: center; }
+.radio-mini-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.radio-activa .vista { padding-bottom: 90px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-sonando .rd-disco, .rd-sonando .rd-onda, .rd-sonando .rd-aire i, .rd-eq i { animation: none !important; }
+}
 
 /* =========================================================
    Guarda la app
