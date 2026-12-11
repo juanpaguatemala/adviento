@@ -1,5 +1,5 @@
 /* Adviento · BienCatólicos — funciona sin internet para reflexiones, retiros y posadas. */
-var VERSION = 'adv26-v9';
+var VERSION = 'adv26-v10';
 var BASE = [
   '/', '/index.html', '/manifest.json', '/css/app.css',
   '/js/base.js', '/js/patrocinio.js', '/js/corona.js', '/js/lector.js', '/js/retiros.js', '/js/vistas.js', '/js/app.js',
@@ -43,11 +43,13 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // Archivos de la app: lo guardado de inmediato y se actualiza en segundo plano.
+  // Archivos de la app: primero internet (siempre la versión más nueva); sin conexión, lo guardado.
   e.respondWith(caches.open(VERSION).then(function (c) {
-    return c.match(req, { ignoreSearch: true }).then(function (guardado) {
-      var red = fetch(req).then(function (resp) { if (resp.ok) c.put(req, resp.clone()); return resp; }).catch(function () { return guardado; });
-      return guardado || red;
+    return fetch(req).then(function (resp) {
+      if (resp.ok) c.put(req, resp.clone());
+      return resp;
+    }).catch(function () {
+      return c.match(req, { ignoreSearch: true });
     });
   }));
 });
