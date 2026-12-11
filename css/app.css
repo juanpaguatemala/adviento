@@ -666,3 +666,27 @@ h2, h3 { font-weight: 700; }
 kbd { font-family: var(--fuente-ui); font-size: .85em; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--gris-linea); background: var(--gris); box-shadow: 0 2px 0 var(--gris-linea); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .guia summary svg { transition: none; } }
 .btn.verde { color: #FFFFFF; }
+
+/* =========================================================
+   Radio BienCatólicos — reproductor oficial (iframe) + redes
+   ========================================================= */
+.rd-caja {
+  border-radius: 22px; padding: 22px 18px 18px; color: #F5EEDC;
+  background: linear-gradient(160deg, #121B42 0%, #0B1026 55%, #070B1C 100%);
+  border: 1px solid rgba(232, 194, 106, .35); box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+}
+.rd-cab { text-align: center; margin-bottom: 14px; }
+.rd-cab small { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(232, 194, 106, .12); border: 1px solid rgba(232, 194, 106, .4); color: #F3D58A; font-family: var(--fuente-ui); font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.rd-cab small i { width: 8px; height: 8px; border-radius: 50%; background: #FF5A5F; animation: rdParpadeo 1.2s ease-in-out infinite; }
+.rd-cab h3 { margin: 10px 0 4px; font-family: var(--fuente-titulo); font-size: 1.6rem; color: #FFFFFF; }
+.rd-cab p { margin: 0; font-size: .88rem; color: #BDB7D6; }
+.rd-marco { width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(232, 194, 106, .45); background: #070B1C; }
+.rd-marco iframe { display: block; width: 100%; height: 272px; border: 0; overflow: hidden; }
+.rd-nota { text-align: center; font-size: .8rem; color: #BDB7D6; margin-top: 8px; }
+.rd-redes { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 194, 106, .22); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.rd-lugar { width: 100%; text-align: center; font-size: .8rem; color: #CFC8E6; }
+.rd-redes a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(232, 194, 106, .45); color: #F5EEDC; font-family: var(--fuente-ui); font-size: .78rem; font-weight: 600; text-decoration: none; }
+.rd-redes a:hover { background: #E8C26A; color: #0B1026; border-color: #E8C26A; }
+.rd-redes a svg { width: 15px; height: 15px; flex-shrink: 0; }
+@keyframes rdParpadeo { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .rd-cab small i { animation: none; } }
